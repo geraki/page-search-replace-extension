@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page Search & Replace</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Search &amp; Replace</h1>
+      <span id="undoBadge" class="badge">Undo: 0</span>
+    </header>
+
+    <div class="field">
+      <label for="findInput">Αναζήτηση (Find)</label>
+      <input id="findInput" type="text" placeholder="Κείμενο προς αναζήτηση..." autofocus />
+    </div>
+
+    <div class="field">
+      <label for="replaceInput">Αντικατάσταση με (Replace)</label>
+      <input id="replaceInput" type="text" placeholder="Νέο κείμενο..." />
+    </div>
+
+    <div class="options">
+      <label class="checkbox">
+        <input id="caseSensitive" type="checkbox" />
+        <span>Διάκριση πεζών/κεφαλαίων (Case-sensitive)</span>
+      </label>
+      <label class="checkbox">
+        <input id="wholeWord" type="checkbox" />
+        <span>Ολόκληρη λέξη (Whole word)</span>
+      </label>
+      <label class="checkbox">
+        <input id="includeForms" type="checkbox" checked />
+        <span>Συμπερίληψη φορμών (input / textarea)</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="replaceBtn" class="btn primary" type="button">Replace All</button>
+      <button id="undoBtn" class="btn secondary" type="button" disabled>Undo</button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      Εισήγαγε κείμενο για αναζήτηση.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

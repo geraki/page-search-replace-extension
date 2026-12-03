@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Page Search & Replace",
+  "version": "1.0.0",
+  "description": "Ασφαλής αναζήτηση και αντικατάσταση σε όλο το ορατό κείμενο της σελίδας με υποστήριξη Undo.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Page Search & Replace"
+  }
+}
