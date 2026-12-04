@@ -1,14 +1,31 @@
 {
   "manifest_version": 3,
   "name": "Page Search & Replace",
-  "version": "1.0.0",
-  "description": "Ασφαλής αναζήτηση και αντικατάσταση σε όλο το ορατό κείμενο της σελίδας με υποστήριξη Undo.",
+  "version": "2.0.0",
+  "description": "Search and replace all visible text on any webpage with Regex, step-by-step Highlight, Undo, and per-domain auto-replace rules.",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H",
+        "mac": "Command+Shift+H"
+      },
+      "description": "Open Page Search & Replace"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Page Search & Replace"
+    "default_title": "Page Search & Replace (Ctrl+Shift+H)"
   }
 }

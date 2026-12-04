@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Page Search & Replace</title>
+  <title>Page Search &amp; Replace</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
@@ -12,38 +12,81 @@
       <span id="undoBadge" class="badge">Undo: 0</span>
     </header>
 
-    <div class="field">
-      <label for="findInput">Αναζήτηση (Find)</label>
-      <input id="findInput" type="text" placeholder="Κείμενο προς αναζήτηση..." autofocus />
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="search" type="button">Search</button>
+      <button class="tab" data-tab="rules" type="button">
+        Rules (<span id="rulesCount">0</span>)
+      </button>
     </div>
 
-    <div class="field">
-      <label for="replaceInput">Αντικατάσταση με (Replace)</label>
-      <input id="replaceInput" type="text" placeholder="Νέο κείμενο..." />
-    </div>
+    <!-- Search & Replace Panel -->
+    <section id="panel-search" class="panel active">
+      <div class="field">
+        <label for="findInput">Find (Text or Regex)</label>
+        <input id="findInput" type="text" placeholder="Text or Regex..." autofocus />
+      </div>
 
-    <div class="options">
-      <label class="checkbox">
-        <input id="caseSensitive" type="checkbox" />
-        <span>Διάκριση πεζών/κεφαλαίων (Case-sensitive)</span>
-      </label>
-      <label class="checkbox">
-        <input id="wholeWord" type="checkbox" />
-        <span>Ολόκληρη λέξη (Whole word)</span>
-      </label>
-      <label class="checkbox">
-        <input id="includeForms" type="checkbox" checked />
-        <span>Συμπερίληψη φορμών (input / textarea)</span>
-      </label>
-    </div>
+      <div class="field">
+        <label for="replaceInput">Replace with</label>
+        <input id="replaceInput" type="text" placeholder="Replacement text (supports $1 in Regex)..." />
+      </div>
 
-    <div class="actions">
-      <button id="replaceBtn" class="btn primary" type="button">Replace All</button>
-      <button id="undoBtn" class="btn secondary" type="button" disabled>Undo</button>
-    </div>
+      <div class="options-grid">
+        <label class="checkbox">
+          <input id="caseSensitive" type="checkbox" />
+          <span>Case (Aa)</span>
+        </label>
+        <label id="wholeWordLabel" class="checkbox">
+          <input id="wholeWord" type="checkbox" />
+          <span>Whole word</span>
+        </label>
+        <label class="checkbox">
+          <input id="useRegex" type="checkbox" />
+          <span>Regex (.*)</span>
+        </label>
+        <label class="checkbox">
+          <input id="includeForms" type="checkbox" checked />
+          <span>Form fields</span>
+        </label>
+      </div>
+
+      <div class="highlight-bar">
+        <button id="highlightBtn" class="btn secondary sm" type="button">Highlight</button>
+        <span id="matchCounter" class="counter">0 / 0</span>
+        <button id="prevBtn" class="btn secondary icon" type="button" title="Previous match" disabled>&#9664;</button>
+        <button id="nextBtn" class="btn secondary icon" type="button" title="Next match" disabled>&#9654;</button>
+        <button id="clearBtn" class="btn secondary icon" type="button" title="Clear highlights" disabled>&times;</button>
+      </div>
+
+      <div class="actions">
+        <button id="replaceNextBtn" class="btn secondary" type="button">Replace Next</button>
+        <button id="replaceBtn" class="btn primary" type="button">Replace All</button>
+        <button id="undoBtn" class="btn secondary" type="button" disabled>Undo</button>
+      </div>
+
+      <div class="shortcut-hint">Shortcut: Ctrl+Shift+H (Mac: Cmd+Shift+H)</div>
+    </section>
+
+    <!-- Domain Auto-Replace Rules Panel -->
+    <section id="panel-rules" class="panel">
+      <div class="domain-row">
+        <span>Domain:</span>
+        <code id="currentDomain">—</code>
+      </div>
+
+      <button id="saveRuleBtn" class="btn primary full" type="button">
+        + Save current search as rule
+      </button>
+
+      <div id="rulesList" class="rules-list"></div>
+
+      <button id="runRulesBtn" class="btn secondary full" type="button">
+        Run enabled rules now
+      </button>
+    </section>
 
     <div id="status" class="status" role="status" aria-live="polite">
-      Εισήγαγε κείμενο για αναζήτηση.
+      Enter text to search.
     </div>
   </div>
 

@@ -6,6 +6,7 @@
   --muted: #475569;
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.12);
   --success: #059669;
   --danger: #dc2626;
 }
@@ -19,6 +20,7 @@
     --muted: #94a3b8;
     --primary: #3b82f6;
     --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.18);
   }
 }
 
@@ -28,7 +30,7 @@
 
 body {
   margin: 0;
-  width: 320px;
+  width: 350px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -42,7 +44,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .header h1 {
@@ -60,13 +62,48 @@ body {
   color: var(--primary);
 }
 
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
 .field {
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .field label {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--muted);
   margin-bottom: 4px;
@@ -87,12 +124,12 @@ body {
   border-color: var(--primary);
 }
 
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
   padding: 9px 10px;
-  margin: 10px 0 12px;
+  margin: 9px 0 10px;
   background: var(--surface);
   border-radius: 8px;
 }
@@ -100,9 +137,14 @@ body {
 .checkbox {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-size: 12px;
   cursor: pointer;
+}
+
+.checkbox.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .checkbox input {
@@ -110,20 +152,54 @@ body {
   margin: 0;
 }
 
+.highlight-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.counter {
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
 .actions {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
 }
 
 .btn {
-  padding: 8px 14px;
+  padding: 8px 10px;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--border);
   transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn.sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn.icon {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.btn.full {
+  width: 100%;
 }
 
 .btn:disabled {
@@ -144,6 +220,88 @@ body {
 .btn.secondary {
   background: var(--surface);
   color: var(--text);
+}
+
+.shortcut-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.domain-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.domain-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 10px 0;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.rule-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rule-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.rule-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.rule-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.rules-empty {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 14px 8px;
+  border: 1px dashed var(--border);
+  border-radius: 7px;
 }
 
 .status {
