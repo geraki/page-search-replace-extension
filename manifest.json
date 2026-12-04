@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Page Search & Replace",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Search and replace all visible text on any webpage with Regex, step-by-step Highlight, Undo, and per-domain auto-replace rules.",
   "permissions": [
     "activeTab",
@@ -24,8 +24,18 @@
       "run_at": "document_idle"
     }
   ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Page Search & Replace (Ctrl+Shift+H)"
+    "default_title": "Page Search & Replace (Ctrl+Shift+H)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }
